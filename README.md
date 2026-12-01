@@ -24,6 +24,7 @@ The weekly schedule repeats every week. For a week that's different, use the **U
 - The first time: name and email, nothing else, no password. A parent, caregiver or aide can tick *I'm signing up for someone else*. One email can be used for more than one athlete.
 - They see the rowing sessions from the weekly schedule. Launch-only sessions (no rowing spots) aren't shown. If their name is on the weekly schedule for a session, it's tagged *Your usual time*.
 - **Can't make it** takes them off. If that's 3 days out or less, the coordinator gets an email.
+- Signing up less than 24 hours before a session also emails the coordinator.
 - Reminder emails 3 days before and the day before, in the same morning run as volunteers.
 
 **Volunteers** see a line on each session: *Athletes signed up: Jessica W., Doug W.* Nothing else changes for them.
@@ -44,6 +45,7 @@ The weekly schedule repeats every week. For a week that's different, use the **U
 - Tap **Sign up**. The first time, they give name, email, and (optionally) phone. Nothing else, no password.
 - They get a confirmation email with a personal link. That link signs them in on any phone or computer. Lost it? **Email me my link** on the page.
 - Cancel from **Your sign-ups**. If it's 3 days out or less, the coordinator is emailed automatically.
+- Signing up less than 24 hours before a session also emails the coordinator.
 - The page won't let one person take two spots in the same session, and two people can't grab the same spot.
 
 **Emails, every morning around 7 AM Eastern** (8 AM during daylight time)

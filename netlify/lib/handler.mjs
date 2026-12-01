@@ -100,6 +100,7 @@ export function makeHandler({ store, mailer, now = () => new Date() }) {
       const r = await core.claim(store, v.email, body.date, body.slotId, { now: now() });
       const cfg = await core.loadConfig(store);
       const warn = await trySend(cfg, mail.claimEmail(cfg, v, itemFor(cfg, r.date, r.slot), link(req, v)));
+      if (core.isLastMinute(r.date, r.slot.time, now()) && core.notifyList(cfg).length) await trySend(cfg, mail.lateSignupEmail(cfg, core.notifyList(cfg).join(', '), v, itemFor(cfg, r.date, r.slot), base(req) + '/admin'));
       return { ok: true, emailWarning: warn };
     },
 
@@ -151,6 +152,7 @@ export function makeHandler({ store, mailer, now = () => new Date() }) {
       await ath.athleteJoin(store, a.id, body.date, body.time, body.note, { now: now() });
       const cfg = await core.loadConfig(store);
       const warn = await trySend(cfg, mail.athleteJoinedEmail(cfg, a, athItem(body.date, body.time, body.note), athLink(req, a)));
+      if (core.isLastMinute(body.date, body.time, now()) && core.notifyList(cfg).length) await trySend(cfg, mail.athleteLateJoinEmail(cfg, core.notifyList(cfg).join(', '), a, athItem(body.date, body.time, body.note), base(req) + '/admin'));
       return { ok: true, emailWarning: warn };
     },
 

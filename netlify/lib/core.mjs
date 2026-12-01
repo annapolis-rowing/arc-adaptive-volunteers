@@ -86,6 +86,13 @@ export const dow = (date) => new Date(date + 'T12:00:00Z').getUTCDay();
 export const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + 'T12:00:00Z'));
 export const isTime = (s) => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
 export const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+/** Minutes from now until a session starts (Eastern time). */
+export function minutesUntil(date, time, now = new Date()) {
+  const days = Math.round((Date.parse(date + 'T12:00:00Z') - Date.parse(todayET(now) + 'T12:00:00Z')) / 864e5);
+  return days * 1440 + toMin(time) - nowMinutesET(now);
+}
+/** A sign-up made less than 24 hours before the session starts. */
+export const isLastMinute = (date, time, now = new Date()) => minutesUntil(date, time, now) < 24 * 60;
 export function fmtTime(t) {
   let h = +t.slice(0, 2); const m = t.slice(3, 5); const ap = h >= 12 ? 'PM' : 'AM';
   h = h % 12 || 12; return `${h}:${m} ${ap}`;

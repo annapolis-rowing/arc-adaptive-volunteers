@@ -125,6 +125,14 @@ export function lateCancelEmail(cfg, to, v, item, adminLink) {
   };
 }
 
+export function lateSignupEmail(cfg, to, v, item, adminLink) {
+  return {
+    to, subject: `Heads up: ${v.name} signed up for ${item.dateLabel}, ${item.time}`,
+    html: layout(cfg, p(`<b>${esc(v.name)}</b>${v.phone ? ` (${esc(v.phone)})` : ''} just signed up for a spot less than 24 hours before the session.`) + table(itemRows([item])) + button(adminLink, 'Open coordinator page')),
+    text: `${v.name} signed up less than 24 hours before the session:\n${textItems([item])}\n\n${adminLink}`,
+  };
+}
+
 export function sessionCancelledEmail(cfg, v, items, reason, link) {
   const it = items[0];
   return {
@@ -270,6 +278,14 @@ export function athleteLateDropEmail(cfg, to, a, item, adminLink, wasInIcrew) {
     html: layout(cfg, p(`<b>${esc(a.name)}</b>${a.phone ? ` (${esc(a.phone)})` : ''} cancelled their registration for a session 3 days away or less. Volunteer spots were <b>not</b> changed.`) + table(sessionRows([item])) +
       (wasInIcrew ? p(`This registration was already in iCrew. It's on your <b>iCrew to-do</b> list to remove.`) : '') + button(adminLink, 'Open coordinator page')),
     text: `${a.name} cancelled ${item.dateLabel}, ${item.time} (3 days away or less). Volunteer spots were not changed.${wasInIcrew ? ' Remove it from iCrew.' : ''}\n\n${adminLink}`,
+  };
+}
+
+export function athleteLateJoinEmail(cfg, to, a, item, adminLink) {
+  return {
+    to, subject: `Heads up: athlete ${a.name} signed up for ${item.dateLabel}, ${item.time}`,
+    html: layout(cfg, p(`<b>${esc(a.name)}</b>${a.phone ? ` (${esc(a.phone)})` : ''} just registered for a session less than 24 hours away. It's on your <b>iCrew to-do</b> list to add.`) + table(sessionRows([item])) + button(adminLink, 'Open coordinator page')),
+    text: `${a.name} registered for ${item.dateLabel}, ${item.time} (less than 24 hours away). Add it to iCrew.\n\n${adminLink}`,
   };
 }
 
