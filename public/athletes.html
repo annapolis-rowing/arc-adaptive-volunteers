@@ -273,7 +273,7 @@ textarea.in { min-height: 90px; resize: vertical; }
     if (!data.me) return openRegister({ date, time });
     dialog(`<h3 id="dlgTitle">Sign up${data.me.contactName ? ' ' + esc(first(data.me.name)) : ''} for this session?</h3>
       <div class="summary">${summary(date, time)}</div>
-      <label class="f" for="jNote">Anything the coach should know? <span>(optional)</span></label>
+      <label class="f" for="jNote">Anything the coach should know? <span>(please contact the coach directly with any medical or sensitive information) (optional)</span></label>
       <textarea class="in" id="jNote" maxlength="300" placeholder="e.g. Bringing my own seat, arriving 10 minutes late"></textarea>
       <div class="err" id="err" role="alert"></div>
       <div class="row-btns"><button class="btn ghost" data-close>Not now</button><button class="btn" id="go">Yes, sign me up</button></div>`, () => {
@@ -324,7 +324,7 @@ textarea.in { min-height: 90px; resize: vertical; }
         <label class="f" for="rName" id="rNameLbl">Your name</label><input class="in" id="rName" autocomplete="name" required>
         <label class="f" for="rEmail">Email <span>(for reminders)</span></label><input class="in" id="rEmail" type="email" autocomplete="email" inputmode="email" required>
         <label class="f" for="rPhone">Mobile phone <span>(optional)</span></label><input class="in" id="rPhone" type="tel" autocomplete="tel">
-        ${pending ? `<label class="f" for="rNote">Anything the coach should know? <span>(optional)</span></label><textarea class="in" id="rNote" maxlength="300"></textarea>` : ''}
+        ${pending ? `<label class="f" for="rNote">Anything the coach should know? <span>(please contact the coach directly with any medical or sensitive information) (optional)</span></label><textarea class="in" id="rNote" maxlength="300"></textarea>` : ''}
         <div class="err" id="err" role="alert"></div>
         <div class="row-btns"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" id="go">${pending ? 'Sign me up' : 'Continue'}</button></div>
       </form>
