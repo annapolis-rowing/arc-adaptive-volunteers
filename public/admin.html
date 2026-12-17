@@ -119,6 +119,23 @@ dialog.wide { width: min(760px, calc(100vw - 24px)); }
 </header>
 <main class="wrap" id="main"></main>
 <dialog id="dlg"></dialog>
+<script>
+/* Phones without built-in pop-up support (iPhones before iOS 15.4): make <dialog> work so buttons still open their forms. */
+(() => {
+  const d = document.getElementById('dlg');
+  if (typeof d.showModal === 'function') return;
+  const css = document.createElement('style');
+  css.textContent = 'dialog#dlg{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);margin:0;overflow:auto;-webkit-overflow-scrolling:touch;z-index:41}dialog#dlg[open]{display:block}#dlgShade{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,20,30,.55);z-index:40}';
+  document.head.appendChild(css);
+  const shade = document.createElement('div'); shade.id = 'dlgShade';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+  Object.defineProperty(d, 'open', { configurable: true, get: () => d.hasAttribute('open') });
+  d.showModal = () => { d.parentNode.insertBefore(shade, d); d.setAttribute('open', ''); d.scrollTop = 0; };
+  d.close = () => { if (!d.open) return; d.removeAttribute('open'); shade.remove(); d.dispatchEvent(new Event('close')); };
+  shade.onclick = () => d.close();
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') d.close(); });
+})();
+</script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>

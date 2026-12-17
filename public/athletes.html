@@ -119,6 +119,23 @@ textarea.in { min-height: 90px; resize: vertical; }
 </div>
 
 <dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
+<script>
+/* Phones without built-in pop-up support (iPhones before iOS 15.4): make <dialog> work so buttons still open their forms. */
+(() => {
+  const d = document.getElementById('dlg');
+  if (typeof d.showModal === 'function') return;
+  const css = document.createElement('style');
+  css.textContent = 'dialog#dlg{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);-webkit-transform:translate(-50%,-50%);margin:0;overflow:auto;-webkit-overflow-scrolling:touch;z-index:41}dialog#dlg[open]{display:block}#dlgShade{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,20,30,.55);z-index:40}';
+  document.head.appendChild(css);
+  const shade = document.createElement('div'); shade.id = 'dlgShade';
+  d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+  Object.defineProperty(d, 'open', { configurable: true, get: () => d.hasAttribute('open') });
+  d.showModal = () => { d.parentNode.insertBefore(shade, d); d.setAttribute('open', ''); d.scrollTop = 0; };
+  d.close = () => { if (!d.open) return; d.removeAttribute('open'); shade.remove(); d.dispatchEvent(new Event('close')); };
+  shade.onclick = () => d.close();
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') d.close(); });
+})();
+</script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -375,7 +392,7 @@ textarea.in { min-height: 90px; resize: vertical; }
   function openCode(email, message) {
     if (email) store.set(PENDING, JSON.stringify({ email, at: Date.now() }));
     if (email && data && !data.me) renderMine();
-    message ||= email ? `We emailed a 6-digit code to ${email}.` : 'Enter your email and the 6-digit code we sent you.';
+    message = message || (email ? `We emailed a 6-digit code to ${email}.` : 'Enter your email and the 6-digit code we sent you.');
     dialog(`<h3 id="dlgTitle">Enter your code</h3><p>${esc(message)}</p>
       <form id="cf" novalidate>${email ? '' : `<label class="f" for="cEmail">Email</label><input class="in" id="cEmail" type="email" autocomplete="email" inputmode="email">`}<label class="f" for="cCode">6-digit code</label>
       <input class="in" id="cCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" style="font-size:30px;letter-spacing:.3em;text-align:center">
